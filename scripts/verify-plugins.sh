@@ -91,3 +91,11 @@ done
 # souphttpsrc needs a GIO TLS backend for https:// sources.
 printf 'Checking GIO TLS backend\n'
 compgen -G '/usr/lib/*/gio/modules/libgiognutls.so' >/dev/null
+
+if [ "${variant}" = "amd64" ]; then
+  # libgstcuda dlopens the unversioned libnvrtc.so soname to register
+  # cudacompositor, cudaconvert, cudascale, and cudaconvertscale.
+  printf 'Checking libnvrtc.so\n'
+  test -r /usr/lib/x86_64-linux-gnu/libnvrtc.so
+  ldconfig -p | grep -q 'libnvrtc\.so '
+fi

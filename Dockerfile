@@ -528,7 +528,10 @@ RUN test "${TARGETARCH}" = amd64 \
     && apt-get install -y --no-install-recommends \
         intel-media-va-driver \
         libmfx-gen1.2 \
+        libnvrtc12 \
         libvpl2 \
+    && ln -sf /usr/lib/x86_64-linux-gnu/libnvrtc.so.12 /usr/lib/x86_64-linux-gnu/libnvrtc.so \
+    && ldconfig \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=source-build-amd64 ${PREFIX} ${PREFIX}
